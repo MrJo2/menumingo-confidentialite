@@ -9,19 +9,174 @@
 <style>
 :root {color-scheme:light dark; --paper:#FFF8EE;--ink:#351C38;--line:#e8cfd5;--link:#A92345}
 @media (prefers-color-scheme:dark) {:root{--paper:#351C38;--ink:#FFF8EE;--line:#765775;--link:#FFA398}}
-body{margin:0 auto; padding:2rem clamp(1.2rem,4vw,4rem) 4rem;max-width:45rem;background:var(--paper);color:var(--ink);font:1.07rem/1.65 system-ui,sans-serif}
+body{margin:0 auto;padding:2rem clamp(1.2rem,4vw,4rem) 4rem;max-width:45rem;background:var(--paper);color:var(--ink);font:1.07rem/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
 h1,h2,.brand{font-family:system-ui,sans-serif;line-height:1.18}
-h1{font-size:clamp(2rem,6vw,3rem);margin:.6em 0;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,6vw,3rem);margin:.6em 0}
 h2{border-top:1px solid var(--line);padding-top:1.2em;margin-top:1.75em;font-size:1.45rem}
-.brand{font-size:1.7rem;font-weight:bold}.brand:before{content:'';display:inline-block;width:.73em;height:.69em;border-radius:52%;background:#F64D65;margin-right:.37em}
+.brand{font-size:1.7rem;font-weight:bold}.brand span{color:var(--link)}
 .small{font-size:.92em}a{color:var(--link);text-underline-offset:.2em}li{margin:.65em 0}
+nav{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin:1.2rem 0}nav a{padding:.52rem 0;font-size:.95rem}
+article{display:none;scroll-margin-top:6rem}article:target,#fr{display:block}article:target~#fr{display:none}
+#fr nav a[href="#fr"],#en nav a[href="#en"],#es nav a[href="#es"],#pt nav a[href="#pt"],#de nav a[href="#de"],#it nav a[href="#it"]{font-weight:bold;text-decoration:none;color:var(--ink)}
 </style>
 </head>
 <body><main>
-<div class="brand">Menu<span style="color:#F64D65">Mingo</span></div>
+<div class="brand">Menu<span>Mingo</span></div>
+<article id="en" lang="en-GB">
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+<h1>Privacy policy</h1>
+<p class="small">MenuMingo · Updated 25 December 2026</p>
+<h2>Your recipe book stays on your phone</h2><p>MenuMingo works without a MenuMingo account. Menus, recipes, ingredients, servings, notes, shopping lists and preferences are stored in the app's private storage. The publisher does not receive them on a server. MenuMingo does not sell your data or include an advertising SDK. External sites, including those opened within the app, may display their own ads.</p>
+<p>You decide when to use an external service. Menus and built-in recipes remain available offline.</p>
+<h2>Photos and text recognition</h2><p>ML Kit reads the photo on your phone. Google receives technical usage and performance metrics, not the photo or recognized text. You can also enter or paste text. Android opens your camera or gives you access to the image you choose. MenuMingo does not request general access to your photo library. The working copy made for scanning is deleted after processing or cancellation. The original chosen from the gallery remains with its provider.</p>
+<p>The Google ML Kit text recognition module is integrated into the app. For diagnostics and usage statistics, Google may receive via HTTPS device and system characteristics, package name and versions, installation identifiers, durations, configuration, image format and resolution, input and output sizes, events and error codes. The module may also contact Google for maintenance.</p>
+<h2>Google Calendar, at your initiative</h2><p>Android requests read access to the calendar. This permission covers the phone's calendars. MenuMingo uses it to display Google calendars, their accounts, owners and permissions, then find MenuMingo events in the selected calendar. The selection, times, linked meal IDs and a comparison reference are saved locally.</p>
+<p>Publishing requires write access. After your confirmation, MenuMingo creates or updates upcoming meals in the selected calendar. Each event contains a recipe card and a JSON block with the meal, its schedule, servings, recipe, ingredients, associated purchases and notes. Anyone who can read the details of that calendar can view and import them. Check sharing before confirming.</p>
+<p>Android and Google synchronize according to your settings. Import adds the selected meals to your phone. You can decline these permissions or revoke them in Android settings. Previously published events and copies imported by other people remain.</p>
+<h2>Searches, websites and links</h2><p>When you search for a dish on Marmiton, the site receives the query. MenuMingo can load results, open the site in an integrated view and read the selected recipe to extract ingredients and summarize steps on your phone. If you keep the recipe, its link and recipe data are added to your menus. The web picker is separate from the recipe book.</p>
+<p>Depending on your action, Marmiton, Wikibooks and Creative Commons receive the requested page, your IP address and technical connection information. A web page may use cookies and other services according to its own rules. The browser or integrated view may retain browsing data. MenuMingo does not transmit the rest of your planner to these sites.</p>
+<h2>Files and transfer</h2><p>Exporting My recipes produces an unencrypted JSON file containing your personal recipe book. Full backups are encrypted and include menus, lists, the recipe book and settings, including calendar references. Keep the code separately. The publisher cannot recover it.</p>
+<p>Android lets you choose the file and its destination. An online storage provider may synchronize the file. Share only the data you wish to disclose. Anyone with the backup and its code can read its contents.</p>
+<h2>Retention and deletion</h2><p>You can remove meals, clear weeks, delete recipes or close lists. Other local data remains on the device until deleted. To erase everything, open Android settings, then Apps → MenuMingo → Storage → Clear data, or uninstall the app. Automatic Android backup is disabled.</p>
+<p>Delete exported documents, original images, Google Calendar events and shared copies separately. External services manage their own retention. For ML Kit metrics, consult Google's privacy rules.</p>
+<h2>Contact</h2><p>MrJo2 develops and publishes the Android app MenuMingo. For help or questions about your data, email mimilulu.67600@gmail.com.</p>
+<p>If you send an email, your address and the message content are shared with the publisher to handle your request. Never attach a backup code or data you wish to keep confidential.</p>
+
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://developers.google.com/ml-kit/terms">Image processing with ML Kit</a></li>
+<li><a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit technical data on Android</a></li>
+<li><a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a></li>
+<li><a href="https://www.marmiton.org/sp/aide/conditions-generales-utilisation.html">Marmiton terms of use</a></li>
+<li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/en">Wikimedia privacy policy</a></li>
+</ul>
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+</article>
+<article id="es" lang="es-ES">
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+<h1>Política de privacidad</h1>
+<p class="small">MenuMingo · Actualizado el 25 de diciembre de 2026</p>
+<h2>Tu recetario permanece en tu teléfono</h2><p>MenuMingo funciona sin una cuenta de MenuMingo. Los menús, recetas, ingredientes, porciones, notas, listas de la compra y preferencias se guardan en el almacenamiento privado de la aplicación. El editor no los recibe en un servidor. MenuMingo no vende tus datos ni integra módulos publicitarios. Los sitios externos, incluidos los que se abren en la aplicación, pueden mostrar sus propios anuncios.</p>
+<p>Tú decides cuándo utilizar un servicio externo. Los menús y las recetas integradas siguen disponibles sin conexión.</p>
+<h2>Fotos y reconocimiento de texto</h2><p>ML Kit lee la foto en tu teléfono. Google recibe métricas técnicas de uso y rendimiento, sin la foto ni el texto reconocido. También puedes escribir o pegar texto. Android abre tu cámara o te permite acceder a la imagen que elijas. MenuMingo no solicita acceso general a tu biblioteca de fotos. La copia de trabajo del escaneo se elimina tras el procesamiento o la cancelación. El original elegido en la galería permanece con su proveedor.</p>
+<p>El módulo de reconocimiento de texto de Google ML Kit está integrado en la aplicación. Para diagnósticos y estadísticas de uso, Google puede recibir por HTTPS características del dispositivo y del sistema, el nombre del paquete y las versiones, identificadores de instalación, duraciones, configuración, formato y resolución de la imagen, tamaño de las entradas y salidas, eventos y códigos de error. El módulo también puede contactar con Google para su mantenimiento.</p>
+<h2>Google Calendar, por iniciativa tuya</h2><p>Android solicita acceso de lectura al calendario. Este permiso abarca los calendarios del teléfono. MenuMingo lo utiliza para mostrar los calendarios de Google, sus cuentas, propietarios y permisos, y encontrar eventos de MenuMingo en el calendario seleccionado. La selección, los horarios, los identificadores de las comidas vinculadas y una referencia de comparación se guardan localmente.</p>
+<p>Publicar requiere acceso de escritura. Tras tu confirmación, MenuMingo crea o actualiza las comidas futuras en el calendario elegido. Cada evento contiene una ficha y un bloque JSON con la comida, sus horarios, porciones, receta, ingredientes, compras asociadas y notas. Cualquier persona que pueda leer los detalles del calendario puede consultarlos e importarlos. Revisa el uso compartido antes de confirmar.</p>
+<p>Android y Google sincronizan según tus ajustes. La importación añade las comidas seleccionadas a tu teléfono. Puedes rechazar estos permisos o retirarlos en los ajustes de Android. Los eventos ya publicados y las copias importadas por otras personas permanecen.</p>
+<h2>Búsquedas, sitios y enlaces</h2><p>Cuando buscas un plato en Marmiton, el sitio recibe la consulta. MenuMingo puede cargar los resultados, abrir el sitio en una vista integrada y leer la receta elegida para extraer los ingredientes y resumir los pasos en el teléfono. Si conservas la receta, su enlace y datos se añaden a tus menús. El selector web está separado del recetario.</p>
+<p>Según tu acción, Marmiton, Wikilibros y Creative Commons reciben la página solicitada, tu dirección IP e información técnica de conexión. Una página web puede utilizar cookies y otros servicios conforme a sus propias normas. El navegador o la vista integrada pueden conservar datos de navegación. MenuMingo no transmite el resto de tu planificación a esos sitios.</p>
+<h2>Archivos y transferencia</h2><p>Exportar Mis recetas genera un archivo JSON sin cifrar con el recetario personal. Las copias de seguridad completas están cifradas e incluyen menús, listas, recetario y ajustes, incluidas las referencias de calendario. Guarda el código por separado. El editor no puede recuperarlo.</p>
+<p>Android te permite elegir el archivo y su destino. Un proveedor de almacenamiento en línea puede sincronizarlo. Comparte únicamente los datos que quieras comunicar. Quien tenga la copia de seguridad y su código puede leer su contenido.</p>
+<h2>Conservación y eliminación</h2><p>Puedes quitar comidas, vaciar semanas, eliminar recetas o cerrar listas. Los demás datos locales permanecen en el dispositivo hasta que se eliminan. Para borrarlo todo, abre los ajustes de Android y luego Aplicaciones → MenuMingo → Almacenamiento → Borrar datos, o desinstala la aplicación. La copia de seguridad automática de Android está desactivada.</p>
+<p>Elimina por separado los documentos exportados, las imágenes originales, los eventos de Google Calendar y las copias compartidas. Los servicios externos gestionan su propia conservación. Para las métricas de ML Kit, consulta las normas de privacidad de Google.</p>
+<h2>Contacto</h2><p>MrJo2 desarrolla y publica la aplicación Android MenuMingo. Para obtener ayuda o hacer preguntas sobre tus datos, escribe a mimilulu.67600@gmail.com.</p>
+<p>Si envías un correo electrónico, tu dirección y el contenido del mensaje se comunican al editor para gestionar tu solicitud. Nunca adjuntes un código de copia de seguridad ni datos que desees mantener confidenciales.</p>
+
+<h2>Más información</h2>
+<ul>
+<li><a href="https://developers.google.com/ml-kit/terms">Tratamiento de imágenes con ML Kit</a></li>
+<li><a href="https://developers.google.com/ml-kit/android-data-disclosure">Datos técnicos de ML Kit en Android</a></li>
+<li><a href="https://policies.google.com/privacy?hl=es">Política de privacidad de Google</a></li>
+<li><a href="https://www.marmiton.org/sp/aide/conditions-generales-utilisation.html">Condiciones de uso de Marmiton</a></li>
+<li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/es">Política de privacidad de Wikimedia</a></li>
+</ul>
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+</article>
+<article id="pt" lang="pt-BR">
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+<h1>Política de privacidade</h1>
+<p class="small">MenuMingo · Atualizado em 25 de dezembro de 2026</p>
+<h2>Seu caderno fica no seu celular</h2><p>O MenuMingo funciona sem uma conta MenuMingo. Os cardápios, receitas, ingredientes, porções, notas, listas de compras e preferências são mantidos no armazenamento privado do aplicativo. O desenvolvedor não os recebe em um servidor. O MenuMingo não vende seus dados nem integra módulos de publicidade. Sites externos, inclusive os abertos no aplicativo, podem exibir seus próprios anúncios.</p>
+<p>Você decide quando usar um serviço externo. Os cardápios e as receitas integradas continuam disponíveis off-line.</p>
+<h2>Fotos e reconhecimento de texto</h2><p>O ML Kit lê a foto no seu celular. O Google recebe métricas técnicas de uso e desempenho, sem a foto nem o texto reconhecido. Você também pode digitar ou colar texto. O Android abre a câmera ou dá acesso à imagem escolhida. O MenuMingo não solicita acesso geral à sua galeria de fotos. A cópia de trabalho feita para a digitalização é excluída após o processamento ou cancelamento. O original escolhido na galeria permanece com seu provedor.</p>
+<p>O módulo de reconhecimento de texto do Google ML Kit está integrado ao aplicativo. Para diagnósticos e estatísticas de uso, o Google pode receber por HTTPS características do dispositivo e do sistema, nome do pacote e versões, identificadores de instalação, durações, configuração, formato e resolução da imagem, tamanho das entradas e saídas, eventos e códigos de erro. O módulo também pode entrar em contato com o Google para manutenção.</p>
+<h2>Google Agenda, por sua iniciativa</h2><p>O Android solicita acesso de leitura à agenda. Essa permissão abrange as agendas do celular. O MenuMingo usa essa permissão para mostrar as agendas do Google, suas contas, proprietários e permissões, e localizar eventos do MenuMingo na agenda escolhida. A escolha, os horários, os identificadores das refeições vinculadas e uma referência de comparação são salvos localmente.</p>
+<p>A publicação requer acesso de gravação. Após sua confirmação, o MenuMingo cria ou atualiza as refeições futuras na agenda escolhida. Cada evento contém uma ficha e um bloco JSON com a refeição, seus horários, porções, receita, ingredientes, compras associadas e notas. Qualquer pessoa com acesso aos detalhes da agenda pode consultá-los e importá-los. Verifique o compartilhamento antes de confirmar.</p>
+<p>O Android e o Google sincronizam de acordo com suas configurações. A importação adiciona as refeições selecionadas ao seu celular. Você pode recusar essas permissões ou revogá-las nas configurações do Android. Os eventos já publicados e as cópias importadas por outras pessoas permanecem.</p>
+<h2>Buscas, sites e links</h2><p>Quando você busca um prato no Marmiton, o site recebe a consulta. O MenuMingo pode carregar os resultados, abrir o site em uma visualização integrada e ler a receita escolhida para extrair ingredientes e resumir etapas no celular. Se você mantiver a receita, o link e os dados da receita serão adicionados aos seus cardápios. O seletor web é separado do caderno.</p>
+<p>Dependendo da sua ação, Marmiton, Wikilivros e Creative Commons recebem a página solicitada, seu endereço IP e informações técnicas de conexão. Uma página web pode usar cookies e outros serviços conforme suas próprias regras. O navegador ou a visualização integrada podem armazenar dados de navegação. O MenuMingo não transmite o restante do seu planejamento a esses sites.</p>
+<h2>Arquivos e transferência</h2><p>A exportação de Minhas receitas gera um arquivo JSON sem criptografia contendo o caderno pessoal. Os backups completos são criptografados e incluem cardápios, listas, caderno e configurações, inclusive referências de agenda. Guarde o código separadamente. O desenvolvedor não pode recuperá-lo.</p>
+<p>O Android permite escolher o arquivo e o destino. Um provedor de armazenamento on-line pode sincronizar o arquivo. Compartilhe apenas os dados que deseja comunicar. Quem possui o backup e seu código pode ler o conteúdo.</p>
+<h2>Retenção e exclusão</h2><p>Você pode retirar refeições, esvaziar semanas, excluir receitas ou fechar listas. Os demais dados locais permanecem no dispositivo até serem excluídos. Para apagar tudo, abra as configurações do Android e selecione Aplicativos → MenuMingo → Armazenamento → Limpar dados, ou desinstale o aplicativo. O backup automático do Android está desativado.</p>
+<p>Exclua separadamente documentos exportados, imagens originais, eventos no Google Agenda e cópias compartilhadas. Os serviços externos gerenciam sua própria retenção. Para métricas do ML Kit, consulte as regras de privacidade do Google.</p>
+<h2>Contato</h2><p>MrJo2 desenvolve e publica o aplicativo Android MenuMingo. Para obter ajuda ou tirar dúvidas sobre seus dados, escreva para mimilulu.67600@gmail.com.</p>
+<p>Se você enviar um e-mail, seu endereço e o conteúdo da mensagem serão compartilhados com o desenvolvedor para tratar sua solicitação. Nunca anexe códigos de backup nem dados que deseja manter confidenciais.</p>
+
+<h2>Saiba mais</h2>
+<ul>
+<li><a href="https://developers.google.com/ml-kit/terms">Processamento de imagens pelo ML Kit</a></li>
+<li><a href="https://developers.google.com/ml-kit/android-data-disclosure">Dados técnicos do ML Kit no Android</a></li>
+<li><a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a></li>
+<li><a href="https://www.marmiton.org/sp/aide/conditions-generales-utilisation.html">Termos de uso do Marmiton</a></li>
+<li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/pt">Política de privacidade da Wikimedia</a></li>
+</ul>
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+</article>
+<article id="de" lang="de-DE">
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+<h1>Datenschutzerklärung</h1>
+<p class="small">MenuMingo · Aktualisiert am 25. Dezember 2026</p>
+<h2>Dein Rezeptbuch bleibt auf deinem Telefon</h2><p>MenuMingo funktioniert ohne MenuMingo-Konto. Menüs, Rezepte, Zutaten, Portionen, Notizen, Einkaufslisten und Einstellungen werden im privaten Speicher der App abgelegt. Der Herausgeber erhält sie nicht auf einem Server. MenuMingo verkauft deine Daten nicht und enthält kein Werbemodul. Externe Websites können eigene Werbung anzeigen, auch wenn sie in der App geöffnet werden.</p>
+<p>Du entscheidest, wann du einen externen Dienst nutzt. Menüs und integrierte Rezepte bleiben offline verfügbar.</p>
+<h2>Fotos und Texterkennung</h2><p>ML Kit liest das Foto auf deinem Telefon. Google erhält technische Nutzungs- und Leistungsdaten, nicht das Foto oder den erkannten Text. Du kannst auch Text eingeben oder einfügen. Android öffnet deine Kamera oder gestattet den Zugriff auf das ausgewählte Bild. MenuMingo verlangt keinen allgemeinen Zugriff auf deine Fotobibliothek. Die Arbeitskopie für den Scan wird nach der Verarbeitung oder dem Abbruch gelöscht. Das aus der Galerie gewählte Original verbleibt beim Anbieter.</p>
+<p>Das Texterkennungsmodul von Google ML Kit ist in die App integriert. Für Diagnosen und Nutzungsstatistiken kann Google über HTTPS Geräte- und Systemeigenschaften, Paketname und Versionen, Installationskennungen, Zeitdauern, Konfiguration, Bildformat und -auflösung, Größen der Ein- und Ausgaben sowie Ereignisse und Fehlercodes erhalten. Das Modul kann Google auch zu Wartungszwecken kontaktieren.</p>
+<h2>Google Kalender, auf deine Initiative</h2><p>Android fordert Lesezugriff auf den Kalender an. Diese Berechtigung gilt für die Kalender des Telefons. MenuMingo nutzt sie, um Google-Kalender, ihre Konten, Eigentümer und Berechtigungen anzuzeigen und MenuMingo-Ereignisse im gewählten Kalender zu finden. Auswahl, Uhrzeiten, IDs verknüpfter Mahlzeiten und eine Vergleichsreferenz werden lokal gespeichert.</p>
+<p>Für die Veröffentlichung ist Schreibzugriff erforderlich. Nach deiner Bestätigung erstellt oder aktualisiert MenuMingo die kommenden Mahlzeiten im gewählten Kalender. Jedes Ereignis enthält eine Rezeptkarte und einen JSON-Block mit Mahlzeit, Uhrzeiten, Portionen, Rezept, Zutaten, zugehörigen Einkäufen und Notizen. Jeder, der die Kalenderdetails lesen kann, kann sie einsehen und importieren. Prüfe die Freigabe vor der Bestätigung.</p>
+<p>Android und Google synchronisieren entsprechend deinen Einstellungen. Der Import fügt die ausgewählten Mahlzeiten deinem Telefon hinzu. Du kannst diese Berechtigungen verweigern oder in den Android-Einstellungen widerrufen. Bereits veröffentlichte Ereignisse und von anderen Personen importierte Kopien bleiben bestehen.</p>
+<h2>Suchen, Websites und Links</h2><p>Wenn du auf Marmiton nach einem Gericht suchst, erhält die Website die Anfrage. MenuMingo kann die Ergebnisse laden, die Website in einer integrierten Ansicht öffnen und das gewählte Rezept lesen, um auf dem Telefon Zutaten zu extrahieren und Schritte zusammenzufassen. Wenn du das Rezept behältst, werden Link und Rezeptdaten deinen Menüs hinzugefügt. Die Webauswahl ist vom Rezeptbuch getrennt.</p>
+<p>Je nach deiner Aktion erhalten Marmiton, Wikibooks und Creative Commons die angeforderte Seite, deine IP-Adresse und technische Verbindungsinformationen. Eine Webseite kann gemäß ihren eigenen Regeln Cookies und weitere Dienste nutzen. Der Browser oder die integrierte Ansicht kann Navigationsdaten speichern. MenuMingo übermittelt diesen Websites nicht den Rest deines Plans.</p>
+<h2>Dateien und Übertragung</h2><p>Beim Export von Meine Rezepte entsteht eine unverschlüsselte JSON-Datei mit dem persönlichen Rezeptbuch. Vollständige Sicherungen sind verschlüsselt und enthalten Menüs, Listen, Rezeptbuch und Einstellungen einschließlich Kalenderreferenzen. Bewahre den Code getrennt auf. Der Herausgeber kann ihn nicht wiederherstellen.</p>
+<p>Android lässt dich die Datei und ihren Zielort wählen. Ein Online-Speicheranbieter kann die Datei synchronisieren. Teile nur die Daten, die du weitergeben möchtest. Wer die Sicherung und ihren Code besitzt, kann deren Inhalt lesen.</p>
+<h2>Aufbewahrung und Löschung</h2><p>Du kannst Mahlzeiten entfernen, Wochen leeren, Rezepte löschen oder Listen schließen. Weitere lokale Daten bleiben bis zur Löschung auf dem Gerät. Um alles zu löschen, öffne die Android-Einstellungen, dann Apps → MenuMingo → Speicher → Daten löschen, oder deinstalliere die App. Die automatische Android-Sicherung ist deaktiviert.</p>
+<p>Lösche exportierte Dokumente, Originalbilder, Google-Kalender-Ereignisse und geteilte Kopien separat. Externe Dienste verwalten ihre eigene Aufbewahrung. Informationen zu ML-Kit-Messdaten findest du in den Datenschutzregeln von Google.</p>
+<h2>Kontakt</h2><p>MrJo2 entwickelt und veröffentlicht die Android-App MenuMingo. Für Hilfe oder Fragen zu deinen Daten schreibe an mimilulu.67600@gmail.com.</p>
+<p>Wenn du eine E-Mail sendest, werden deine Adresse und der Nachrichteninhalt dem Herausgeber zur Bearbeitung deiner Anfrage mitgeteilt. Füge niemals einen Sicherungscode oder Daten bei, die du vertraulich halten möchtest.</p>
+
+<h2>Weitere Informationen</h2>
+<ul>
+<li><a href="https://developers.google.com/ml-kit/terms">Bildverarbeitung mit ML Kit</a></li>
+<li><a href="https://developers.google.com/ml-kit/android-data-disclosure">Technische Daten von ML Kit für Android</a></li>
+<li><a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a></li>
+<li><a href="https://www.marmiton.org/sp/aide/conditions-generales-utilisation.html">Nutzungsbedingungen von Marmiton</a></li>
+<li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/de">Datenschutzrichtlinie von Wikimedia</a></li>
+</ul>
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+</article>
+<article id="it" lang="it-IT">
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+<h1>Informativa sulla privacy</h1>
+<p class="small">MenuMingo · Aggiornato il 25 dicembre 2026</p>
+<h2>Il tuo ricettario resta sul telefono</h2><p>MenuMingo funziona senza un account MenuMingo. Menu, ricette, ingredienti, porzioni, note, liste della spesa e preferenze sono conservati nello spazio privato dell'app. L'editore non li riceve su un server. MenuMingo non vende i tuoi dati e non integra moduli pubblicitari. I siti esterni, anche quelli aperti nell’app, possono mostrare i propri annunci.</p>
+<p>Decidi tu quando usare un servizio esterno. I menu e le ricette integrate restano utilizzabili offline.</p>
+<h2>Foto e riconoscimento del testo</h2><p>ML Kit legge la foto sul tuo telefono. Google riceve metriche tecniche di utilizzo e prestazioni, non la foto né il testo riconosciuto. Puoi anche inserire o incollare testo. Android apre la fotocamera o ti dà accesso all'immagine che scegli. MenuMingo non richiede l'accesso generale alla tua libreria fotografica. La copia di lavoro per la scansione viene eliminata dopo l'elaborazione o l'annullamento. L'originale scelto nella galleria rimane presso il suo fornitore.</p>
+<p>Il modulo di riconoscimento del testo di Google ML Kit è integrato nell'app. Per diagnostica e statistiche di utilizzo, Google può ricevere via HTTPS caratteristiche del dispositivo e del sistema, nome del pacchetto e versioni, identificativi di installazione, durate, configurazione, formato e risoluzione dell'immagine, dimensioni degli input e degli output, eventi e codici di errore. Il modulo può anche contattare Google per la manutenzione.</p>
+<h2>Google Calendar, su tua iniziativa</h2><p>Android richiede l'accesso in lettura al calendario. Questa autorizzazione riguarda i calendari del telefono. MenuMingo la usa per mostrare i calendari Google, i relativi account, proprietari e permessi, quindi trovare gli eventi MenuMingo nel calendario scelto. La scelta, gli orari, gli identificativi dei pasti collegati e un riferimento di confronto vengono salvati localmente.</p>
+<p>La pubblicazione richiede l'accesso in scrittura. Dopo la tua conferma, MenuMingo crea o aggiorna i pasti futuri nel calendario scelto. Ogni evento contiene una scheda e un blocco JSON con il pasto, gli orari, le porzioni, la ricetta, gli ingredienti, gli acquisti associati e le note. Chiunque possa leggere i dettagli del calendario può consultarli e importarli. Verifica la condivisione prima di confermare.</p>
+<p>Android e Google sincronizzano in base alle tue impostazioni. L'importazione aggiunge al telefono i pasti selezionati. Puoi rifiutare queste autorizzazioni o revocarle nelle impostazioni Android. Gli eventi già pubblicati e le copie importate da altre persone restano.</p>
+<h2>Ricerche, siti e collegamenti</h2><p>Quando cerchi un piatto su Marmiton, il sito riceve la richiesta. MenuMingo può caricare i risultati, aprire il sito in una vista integrata e leggere la ricetta scelta per estrarre gli ingredienti e riassumere i passaggi sul telefono. Se conservi la ricetta, il link e i dati vengono aggiunti ai tuoi menu. Il selettore web è separato dal ricettario.</p>
+<p>A seconda della tua azione, Marmiton, Wikibooks e Creative Commons ricevono la pagina richiesta, il tuo indirizzo IP e informazioni tecniche sulla connessione. Una pagina web può utilizzare cookie e altri servizi secondo le proprie regole. Il browser o la vista integrata possono conservare dati di navigazione. MenuMingo non trasmette a questi siti il resto della tua pianificazione.</p>
+<h2>File e trasferimento</h2><p>L'esportazione di Le mie ricette genera un file JSON non cifrato che contiene il ricettario personale. I backup completi sono cifrati e includono menu, liste, ricettario e impostazioni, compresi i riferimenti del calendario. Conserva il codice separatamente. L'editore non può recuperarlo.</p>
+<p>Android ti permette di scegliere il file e la sua destinazione. Un fornitore di archiviazione online può sincronizzare il file. Condividi solo i dati che desideri comunicare. Chi possiede il backup e il codice può leggerne il contenuto.</p>
+<h2>Conservazione ed eliminazione</h2><p>Puoi rimuovere pasti, svuotare settimane, eliminare ricette o chiudere liste. Gli altri dati locali restano sul dispositivo fino all'eliminazione. Per cancellare tutto, apri le impostazioni Android, poi App → MenuMingo → Archiviazione → Cancella dati, oppure disinstalla l'app. Il backup automatico Android è disattivato.</p>
+<p>Elimina separatamente i documenti esportati, le immagini originali, gli eventi in Google Calendar e le copie condivise. I servizi esterni gestiscono la propria conservazione. Per le metriche di ML Kit consulta le norme sulla privacy di Google.</p>
+<h2>Contatti</h2><p>MrJo2 sviluppa e pubblica l'app Android MenuMingo. Per assistenza o domande sui tuoi dati, scrivi a mimilulu.67600@gmail.com.</p>
+<p>Se invii un'e-mail, il tuo indirizzo e il contenuto del messaggio vengono comunicati all'editore per gestire la tua richiesta. Non allegare mai un codice di backup o dati che desideri mantenere riservati.</p>
+
+<h2>Altre informazioni</h2>
+<ul>
+<li><a href="https://developers.google.com/ml-kit/terms">Elaborazione delle immagini con ML Kit</a></li>
+<li><a href="https://developers.google.com/ml-kit/android-data-disclosure">Dati tecnici di ML Kit su Android</a></li>
+<li><a href="https://policies.google.com/privacy?hl=it">Norme sulla privacy di Google</a></li>
+<li><a href="https://www.marmiton.org/sp/aide/conditions-generales-utilisation.html">Condizioni di utilizzo di Marmiton</a></li>
+<li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/it">Informativa sulla privacy di Wikimedia</a></li>
+</ul>
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+</article>
+<article id="fr" lang="fr-FR">
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
 <h1>Politique de confidentialité</h1>
-<p class="small">MenuMingo · Mise à jour du 24 décembre 2026</p>
-<h2>Ton carnet reste sur ton téléphone</h2><p>MenuMingo fonctionne sans compte MenuMingo. Les menus, recettes, ingrédients, portions, notes, listes de courses et préférences sont conservés dans le stockage privé de l’application. L’éditeur ne les reçoit pas sur un serveur. MenuMingo ne vend pas tes données et ne contient pas de publicité.</p>
+<p class="small">MenuMingo · Mise à jour du 25 décembre 2026</p>
+<h2>Ton carnet reste sur ton téléphone</h2><p>MenuMingo fonctionne sans compte MenuMingo. Les menus, recettes, ingrédients, portions, notes, listes de courses et préférences sont conservés dans le stockage privé de l’application. L’éditeur ne les reçoit pas sur un serveur. MenuMingo ne vend pas tes données et n’intègre aucun module publicitaire. Les sites externes, y compris ceux qui s’ouvrent dans l’application, peuvent afficher leurs propres annonces.</p>
 <p>Tu décides quand utiliser un service externe. Les menus et les recettes intégrées restent utilisables hors connexion.</p>
 <h2>Photos et reconnaissance de texte</h2><p>ML Kit lit la photo sur ton téléphone. Google reçoit des mesures techniques d’utilisation et de performance, sans la photo ni le texte reconnu. Tu peux aussi saisir ou coller du texte. Android ouvre ton appareil photo ou te donne accès à l’image que tu choisis. MenuMingo ne demande pas l’accès général à ta photothèque. La copie de travail prise pour le scan est supprimée après traitement ou annulation. L’original choisi dans la galerie reste chez son fournisseur.</p>
 <p>Le module de reconnaissance de texte de Google ML Kit est intégré à l’application. Pour les diagnostics et les statistiques d’utilisation, Google peut recevoir par HTTPS des caractéristiques de l’appareil et du système, le nom du paquet et les versions, des identifiants d’installation, des durées, la configuration, le format et la résolution de l’image, la taille des entrées et sorties, des événements et des codes d’erreur. Le module peut aussi contacter Google pour sa maintenance.</p>
@@ -45,4 +200,6 @@ h2{border-top:1px solid var(--line);padding-top:1.2em;margin-top:1.75em;font-siz
 <li><a href="https://www.marmiton.org/sp/aide/conditions-generales-utilisation.html">Conditions d’utilisation de Marmiton</a></li>
 <li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/fr">Confidentialité des sites Wikimedia</a></li>
 </ul>
+<nav><a href="#fr" lang="fr-FR" hreflang="fr-FR">Français</a> <a href="#en" lang="en-GB" hreflang="en-GB">English</a> <a href="#es" lang="es-ES" hreflang="es-ES">Español</a> <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="#de" lang="de-DE" hreflang="de-DE">Deutsch</a> <a href="#it" lang="it-IT" hreflang="it-IT">Italiano</a></nav>
+</article>
 </main></body></html>
